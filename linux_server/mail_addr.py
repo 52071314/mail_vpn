@@ -22,13 +22,14 @@ def getIPv6Addr():
 def send_mail(body):
     msg =MIMEText(body,'plain','utf-8')
     msg['Subject'] = Header(subject,'utf-8')
-    msg['From'] = 'youaccout@qq.com'#
-    msg['To'] = 'youaccout@qq.com'#
+    #可以自己给自己发送
+    msg['From'] = 'youaccout@qq.com'#发送邮箱
+    msg['To'] = 'youaccout@qq.com'#接收邮箱
     try:
         server = smtplib.SMTP_SSL(smtp_server,smtp_port)
         server.login('youaccout@qq.com','you code')#第二个参数是你的IMAP QQ邮箱授权码不是密码，需要自己申请
         print('logon ok')
-        server.sendmail('youaccout@qq.com','youaccout@qq.com',msg.as_string())
+        server.sendmail('youaccout@qq.com','youaccout@qq.com',msg.as_string())#第一个参数是发送邮箱，第二个是接收邮箱，我这一般自己发自己收；第三个参数是内容
         print('mail send finish')
         server.close()
     except smtplib.SMTPException as e:
