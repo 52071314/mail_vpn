@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- 整个页面可滑动 ScrollView -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- 内部必须只有一个根布局 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/et_ipv6"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="服务器 IPv6 地址"
+                android:text="240e:39b:f79:a900:12ff:e0ff:fee8:4e00" />
+
+            <EditText
+                android:id="@+id/et_port"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="端口"
+                android:text="11111" />
+
+            <Button
+                android:id="@+id/btn_connect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="连接VPN" />
+
+            <Button
+                android:id="@+id/btn_test"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="测试 10.8.0.1:8089" />
+
+            <EditText
+                android:id="@+id/et_qq_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="QQ邮箱账号 xxx@qq.com"
+                android:text="111@qq.com" />
+
+            <EditText
+                android:id="@+id/et_qq_authcode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="IMAP授权码（16位）"
+                android:inputType="textPassword"
+                android:text="cxk" />
+
+            <Button
+                android:id="@+id/btn_read_mail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="从QQ邮箱读取IPv6" />
+
+            <!-- 日志开关 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/cb_mail_log"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="邮箱日志"
+                    android:checked="true"/>
+
+                <CheckBox
+                    android:id="@+id/cb_vpn_log"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="VPN日志"
+                    android:layout_margin="20dp"
+                    android:checked="true"/>
+                <!-- 显示密码开关 -->
+                <CheckBox
+                    android:id="@+id/cb_show_pwd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="显示授权码" />
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btn_save_config"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="保存当前配置" />
+
+            <!-- 日志区域 -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:id="@+id/tv_log"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:focusable="true"
+                    android:longClickable="true"
+                    android:textIsSelectable="true"
+                    android:focusableInTouchMode="true"
+                    android:scrollbars="vertical"
+                    android:textSize="12sp" />
+
+            </ScrollView>
+            <Button
+                android:id="@+id/log_clear"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="clear log" />
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

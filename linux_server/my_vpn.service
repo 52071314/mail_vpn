@@ -1,0 +1,19 @@
+[Unit]
+Description = ipv6 mail send
+After=pve-cluster.target pveproxy.service pvestatd.service network-online.target
+Wants=network-online.target
+
+[Service]
+User=root
+WorkingDirectory=/root/server
+ExecStart=/usr/bin/python3 /root/server/vpn_server.py
+Restart=on-failure
+RestartSec=5s
+Environment="PYTHONUNBUFFERED=1"
+
+StandardOutput=file:/var/log/vpn_server.log
+StandardError=file:/var/log/vpn_server.log
+
+[Install]
+WantedBy=multi-user.target
+
