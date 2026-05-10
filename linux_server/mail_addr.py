@@ -8,7 +8,7 @@ from email.mime.text import MIMEText
 from email.header import Header
 subject = 'pve ip地址'.encode('utf-8')
 def getIPv6Addr():
-    output = os.popen('ifconfig vmbr0').read()
+    output = os.popen('ifconfig vmbr0').read()#此处填自己对应的网卡名，我这儿是vmbr0
     line = output.split('\n')
     addr_line = ''
     for i in line:

@@ -33,7 +33,7 @@ os.system("ip addr add 10.8.0.1/24 dev vpn_tun")
 os.system("ip link set vpn_tun up")
 os.system("sysctl -w net.ipv4.ip_forward=1")
 # 注意：将 enp6s18 替换为你的内网接口，或者用 eth0 等
-os.system("iptables -t nat -A POSTROUTING -s 10.8.0.0/24 -o vmbr0 -j MASQUERADE")
+os.system("iptables -t nat -A POSTROUTING -s 10.8.0.0/24 -o vmbr0 -j MASQUERADE")#此处填自己对应的网卡名，我这儿是vmbr0
 
 clients = {}  # addr -> virtual_ip
 
